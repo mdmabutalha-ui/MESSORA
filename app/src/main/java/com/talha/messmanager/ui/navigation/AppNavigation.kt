@@ -38,6 +38,7 @@ import com.talha.messmanager.ui.screens.MemberDetailScreen
 import com.talha.messmanager.ui.screens.MembersScreen
 import com.talha.messmanager.ui.screens.StubScreen
 import com.talha.messmanager.ui.theme.MessBackground
+import com.talha.messmanager.ui.screens.TransactionsScreen
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
     data object Home : Screen("home", "Home", Icons.Filled.Home)
@@ -104,7 +105,7 @@ composable(
     )
 }
 composable(Screen.Meals.route) { MealsScreen(viewModel) }
-composable(Screen.Transactions.route) { StubScreen("Transactions") }
+composable(Screen.Transactions.route) { TransactionsScreen(viewModel) }
 composable(Screen.Reports.route) { StubScreen("Reports") }
             }
         }
