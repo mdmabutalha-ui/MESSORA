@@ -30,7 +30,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.talha.messmanager.ui.MessViewModel
-import com.talha.messmanager.ui.screens.HomeStub
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.talha.messmanager.ui.screens.DashboardScreen
+import com.talha.messmanager.ui.screens.MealsScreen
+import com.talha.messmanager.ui.screens.MemberDetailScreen
+import com.talha.messmanager.ui.screens.MembersScreen
 import com.talha.messmanager.ui.screens.StubScreen
 import com.talha.messmanager.ui.theme.MessBackground
 
@@ -84,11 +89,23 @@ fun MessManagerRoot(viewModel: MessViewModel) {
                 modifier = Modifier.padding(padding)
             ) {
                 // Step 3-5 e ei stub gulo asol screen diye replace hobe
-                composable(Screen.Home.route) { HomeStub(viewModel) }
-                composable(Screen.Members.route) { StubScreen("Members") }
-                composable(Screen.Meals.route) { StubScreen("Meal Management") }
-                composable(Screen.Transactions.route) { StubScreen("Transactions") }
-                composable(Screen.Reports.route) { StubScreen("Reports") }
+                composable(Screen.Home.route) { DashboardScreen(viewModel) }
+composable(Screen.Members.route) {
+    MembersScreen(viewModel) { id -> navController.navigate("member/$id") }
+}
+composable(
+    route = "member/{id}",
+    arguments = listOf(navArgument("id") { type = NavType.LongType })
+) { entry ->
+    MemberDetailScreen(
+        vm = viewModel,
+        memberId = entry.arguments!!.getLong("id"),
+        onBack = { navController.popBackStack() }
+    )
+}
+composable(Screen.Meals.route) { MealsScreen(viewModel) }
+composable(Screen.Transactions.route) { StubScreen("Transactions") }
+composable(Screen.Reports.route) { StubScreen("Reports") }
             }
         }
     }
