@@ -6,6 +6,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.talha.messmanager.data.dao.*
 import com.talha.messmanager.data.entity.*
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [Member::class, Meal::class, Bazar::class, Deposit::class, Expense::class],
@@ -24,7 +26,15 @@ abstract class AppDatabase : RoomDatabase() {
         fun get(context: Context): AppDatabase = INSTANCE ?: synchronized(this) {
             INSTANCE ?: Room.databaseBuilder(
                 context.applicationContext, AppDatabase::class.java, "mess_manager.db"
-            ).build().also { INSTANCE = it }
+            )
+            .addMigrations(MIGRATION_1_2)
+                .build().also { INSTANCE = it }
         }
+    }
+}
+
+val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE meals ADD COLUMN guestMeals REAL NOT NULL DEFAULT 0")
     }
 }
