@@ -31,7 +31,8 @@ data class Meal(
     val date: Long,
     val breakfast: Double = 0.0,
     val lunch: Double = 0.0,
-    val dinner: Double = 0.0
+        val dinner: Double = 0.0,
+    val guestMeals: Double = 0.0
 ) {
     val total: Double get() = breakfast + lunch + dinner
 }
