@@ -78,6 +78,7 @@ fun ReportsScreen(vm: MessViewModel) {
             item { GlassCard(Modifier.fillMaxWidth()) { Text("Loading...", color = MaterialTheme.colorScheme.onSurface) } }
         } else {
             item { OverviewCard(s) }
+            item { PdfExportCard(label, s) }
 
             if (s.members.isEmpty()) {
                 item {
